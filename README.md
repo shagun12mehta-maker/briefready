@@ -2,8 +2,7 @@
 
 > Turn vague project requests into clear, editable briefs—highlighting confirmed requirements, unclear wording, missing decisions, deliverables, and client-ready questions.
 
-**Live Demo:** https://briefready-virid-seven.vercel.app  
-**Team:** `shagun12mehta` (Solo — Shagun Mehta)
+**Live Demo:** https://briefready-virid-seven.vercel.app
 
 ---
 
