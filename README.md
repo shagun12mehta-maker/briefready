@@ -1,3 +1,5 @@
+![BriefReady Logo](public/logo.svg)
+
 # BRIEFREADY — Zero-Assumption Scope Guard
 
 > Turn vague project requests into clear, editable briefs—highlighting confirmed requirements, unclear wording, missing decisions, deliverables, and client-ready questions.
