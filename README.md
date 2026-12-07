@@ -22,6 +22,29 @@ Freelancers and small teams frequently receive ambiguous project requests (e.g.,
 - **Analysis Engine:** Deterministic TypeScript analyzer (`src/lib/analyzer.ts`) with `verifyQuoteInText()` quote-locking guardrail
 - **Deployment:** Vercel
 
+## Architecture & Data Flow
+
+```mermaid
+flowchart LR
+    A["Raw Client Request"] --> B["analyzer.ts<br/>Extract & Classify"]
+    B --> C{"verifyQuoteInText()<br/>Quote Guardrail"}
+    C -->|Verified| D["Confirmed / Unclear<br/>(With Exact Quote)"]
+    C -->|Not Stated| E["Missing<br/>(To be confirmed)"]
+    D & E --> F["Split-View UI<br/>(Edit, Brief Table, Checklist, A/B/C Questions)"]
+```
+
+### Project Structure
+```text
+src/
+├── app/
+│   ├── globals.css      # Tailwind CSS + slide-in animations
+│   ├── layout.tsx       # App metadata & root layout
+│   └── page.tsx         # Split-view workspace, tabs, inline editing & deadline tracker
+└── lib/
+    ├── types.ts         # TypeScript interfaces (BriefItem, ChecklistItem, ClientQuestion)
+    └── analyzer.ts      # Zero-hallucination analyzer + verifyQuoteInText() guardrail
+```
+
 ## Run Locally
 ```bash
 npm install
